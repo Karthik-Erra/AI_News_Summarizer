@@ -21,11 +21,14 @@ def load_langgraph_agenticai_app():
 
     user_input = ui.load_streamlit_ui()
 
-    if not user_input:
+    if user_input is None:
         st.error("Error: Failed to load user input from the UI Loader")
         return
     
-    user_message = st.chat_input("Enter your message")
+    if st.session_state.get("IsFetchButtonClicked", False):
+        user_message = st.session_state.get("timeframe")
+    else:
+        user_message = st.chat_input("Enter your message")
 
     if user_message:
         try:
